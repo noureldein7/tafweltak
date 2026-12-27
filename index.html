@@ -1,0 +1,156 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=75dcba22-b5d1-42da-a90c-63b5d31a0d85
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b2a4a">
+<title>تفويلتك</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="images/apple-touch-icon.png"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="تفويلتك"><link rel="stylesheet" href="style.css?v=23"></head><body>
+<div id="splash"><div class="sp-bg"></div><div class="sp-in"><img src="images/logo.jpg" alt="تفويلتك" class="sp-logo"><span class="sp-tag">أهلاً بيك في تفويلتك</span><h1>أول تطبيق لحساب استهلاك البنزين ومتابعة عربيتك</h1><p>عزيزي السايق، أهلاً بيك في تطبيق لحساب استهلاك البنزين، وأسعار الوقود في مصر، ومعدل استهلاك عربيتك، واسطى تسأله عن أي عطل.</p><div class="sp-search"><button id="spGo">ابدأ</button></div><small class="sp-skip">اضغط في أي مكان للدخول</small></div><div class="sp-nav"><span>🏠<b>الرئيسية</b></span><span>🚗<b>عربيتي</b></span><span>🔧<b>الصيانة</b></span><span>⛽<b>البنزين</b></span><span>🛠️<b>الاسطى</b></span></div></div>
+<header><img src="images/logo.jpg" alt="تفويلتك"><div><h1>تفويلتك</h1><p>اسطى عربيتك في جيبك</p></div><button id="gear" class="gear" aria-label="الإعدادات">⚙️</button></header>
+<main>
+<section id="t-home" class="tab on">
+ <div class="hero"><img src="images/station.jpg" alt=""><div>أول موقع لحساب استهلاك البنزين ومتابعة عربيتك</div></div>
+ <div class="grid">
+ <button class="go mk" data-go="exp">💸<br>المصاريف</button>
+ <button class="go mk" data-go="trip">🧮<br>بنزين مصر ورحلة</button>
+ <button class="go mk" data-go="sos">🚨<br>طوارئ</button>
+ <button class="go mk" data-go="rem">⏰<br>تذكيرات</button>
+ <button class="go mk" data-go="market">🏪<br>السوق <span class="demo">تجريبي</span></button>
+ <button class="go mk" data-go="sell">💰<br>بيع عربيتي</button></div>
+ <div class="card"><h2>اشتغل على ايه دلوقتي؟</h2><div id="dueList"></div></div>
+ 
+</section>
+<section id="t-car" class="tab">
+ <div class="card"><h2>عربيتك</h2>
+  <label>الماركة (أي ماركة: تويوتا، تسلا، فيراري...)</label><input id="make" list="makes" placeholder="ماركة عربيتك" autocomplete="off">
+  <label>الموديل</label><input id="model" placeholder="موديل عربيتك" autocomplete="off">
+  <label>نوع الوقود</label><div class="chips seg" id="fuelType"><button class="sec" data-v="p">⛽ بنزين</button><button class="sec" data-v="d">🛢️ سولار</button><button class="sec" data-v="e">⚡ كهرباء</button></div>
+  <button id="lookup">هات بيانات العربية</button>
+  <div id="carView"></div></div>
+ <div class="card"><h2>تفاصيل العربية</h2>
+  <div class="row"><input id="year" type="number" inputmode="numeric" placeholder="سنة الصنع"><input id="color" placeholder="اللون"></div>
+  <div class="swatches" id="swatches"></div>
+  <label>حالة العربية</label><div class="chips seg" id="cond"><button class="sec" data-v="ممتازة">ممتازة</button><button class="sec" data-v="كويسة">كويسة</button><button class="sec" data-v="محتاجة شغل">محتاجة شغل</button></div>
+  <input id="plate" placeholder="رقم اللوحة">
+  <input id="chassis" placeholder="رقم الشاسيه (VIN)" maxlength="17">
+  <input id="engNo" placeholder="رقم الموتور">
+  <label>انتهاء الرخصة</label><input id="licExp" type="date">
+  <label>انتهاء التأمين</label><input id="insExp" type="date">
+  <input id="odo" type="number" inputmode="numeric" placeholder="العداد الحالي (كم)">
+  <button id="saveCar">حفظ</button></div>
+ <datalist id="makes"></datalist><div id="carInfo" style="display:none"></div>
+ <div class="card"><h2>الزيت اللي بتستعمله</h2>
+  <input id="oilBrand" placeholder="الماركة (مثلاً Castrol)">
+  <input id="oilGrade" placeholder="الدرجة (مثلاً 5W-30)">
+  <input id="oilKm" type="number" inputmode="numeric" placeholder="بيتغير كل كام كم (من العبوة)">
+  <button id="saveOil">حفظ الزيت</button><small>مدة الزيت بتتاخد من العبوة اللي بتشتريها، ولو سيبتها فاضية بنستعمل رقم تقريبي.</small></div>
+</section>
+<section id="t-maint" class="tab">
+ <div class="card"><h2>قطع الصيانة</h2><div id="parts"></div>
+  <div class="row"><input id="npName" placeholder="قطعة جديدة"><input id="npKm" type="number" placeholder="كل كم"></div>
+  <button class="sec" id="addPart">إضافة قطعة</button></div>
+ <div class="card"><h2>السجل</h2><div id="hist"></div></div>
+</section>
+<section id="t-fuel" class="tab">
+ <div class="card"><h2>احسب تكلفة التفويل</h2>
+  <select id="cFuel"></select><input id="cL" type="number" step="0.1" inputmode="decimal" placeholder="كام لتر؟">
+  <input id="cP" type="number" step="0.01" inputmode="decimal" placeholder="سعر الكيلوواط/ساعة (جنيه)" style="display:none">
+  <div id="cRes"></div></div>
+ <div class="card"><h2>تسجيل تفويلة</h2>
+  <div class="row"><input id="fL" type="number" step="0.1" inputmode="decimal" placeholder="لترات"><input id="fP" type="number" step="0.01" inputmode="decimal" placeholder="السعر (جنيه)"></div>
+  <input id="fO" type="number" inputmode="numeric" placeholder="العداد وقت التفويل">
+  <button id="addFuel">تسجيل (تفويلة فل)</button><small>سجّل كل مرة تفوّل فيها لحد ما التانك يتملي.</small></div>
+ <div class="card"><h2>الاستهلاك</h2><div id="fuelStats"></div><div id="monthly"></div></div>
+ <div class="card"><h2>مش عارف الكيلومترات؟ احكيلي مشاويرك</h2>
+  <p class="note">اكتب المشوار (مثلاً من المرج الجديدة لعين شمس) وكام مرة في الشهر، وأنا أقدّر المسافة والبنزين اللي المفروض يتصرف.</p>
+  <div class="row"><input id="tFrom" placeholder="من"><input id="tTo" placeholder="إلى"></div>
+  <div class="row"><input id="tN" type="number" inputmode="numeric" placeholder="مشاوير/شهر"><input id="tKm" type="number" inputmode="decimal" placeholder="كم (لو عارف)"></div>
+  <label><input id="tRT" type="checkbox" checked style="width:auto;margin:0 6px"> المشوار رايح جاي</label>
+  <button id="tAdd">قدّر المسافة وضيف</button><div id="tMsg"></div><div id="tList"></div><div id="tSum"></div></div>
+</section>
+<section id="t-ai" class="tab">
+ <div class="card"><h2>الاسطى تفويلتك 🔧</h2><div class="chat" id="chat"></div><div class="chips" id="chips"></div>
+  <input id="q" placeholder="اسأل الاسطى..."><button id="ask">قول يا اسطى</button></div>
+</section>
+
+<section id="t-settings" class="tab"><div class="card"><h2>الإعدادات</h2>
+ <ul class="slist">
+  <li><button class="sec go" data-go="rem">⏰ تذكيرات</button></li>
+  <li><button class="sec go" data-go="exp">💸 مصاريف العربية</button></li>
+  <li><button class="sec go" data-go="trip">🧮 أسعار البنزين وحساب رحلة</button></li>
+  <li><button class="sec go" data-go="sos">🚨 أرقام الطوارئ</button></li>
+  <li><button class="sec go" data-go="market">🏪 سوق العربيات (تجريبي)</button></li>
+  <li><button class="sec go" data-go="backup">💾 نسخة احتياطية واسترجاع لبيانات العربية</button></li>
+  <li><button class="sec go" data-go="sell">💰 عايز أبيع عربيتي</button></li>
+  <li><button class="sec go" data-go="dev">👨‍💻 المطوّر</button></li>
+ </ul></div></section>
+<section id="t-market" class="tab"><button class="sec back">⬅ رجوع</button>
+ <div class="card"><h2>سوق العربيات <span class="demo">تجريبي</span></h2>
+  <div class="alert info">الإعلانات دي <b>أمثلة تجريبية</b> مش عروض حقيقية. مفيش بيع أو تبديل فعلي ولا تواصل مع حد. السوق الحقيقي هييجي في مرحلة لاحقة.</div>
+  <div class="chips" id="mkFilter"><button class="sec" data-f="all">الكل</button><button class="sec" data-f="sell">بيع</button><button class="sec" data-f="swap">تبديل</button></div>
+  <button id="listMine">➕ اعرض عربيتي</button>
+  <div id="mkList"></div></div></section>
+<section id="t-listing" class="tab"><button class="sec back2">⬅ رجوع للسوق</button><div class="card" id="mkDetail"></div></section>
+<section id="t-listform" class="tab"><button class="sec back2">⬅ رجوع للسوق</button>
+ <div class="card"><h2>اعرض عربيتك</h2>
+  <div class="alert info">بياناتك هتتحفظ على موبايلك بس، ومحدش تاني هيشوفها لسه. اللوحة والشاسيه ورقم الموتور <b>عمرهم ما بيظهروا</b> في الإعلان.</div>
+  <label>العربية (من بياناتك)</label><input id="lfModel" disabled>
+  <div class="row"><input id="lfYear" type="number" inputmode="numeric" placeholder="السنة"><input id="lfKm" type="number" inputmode="numeric" placeholder="الكيلومترات"></div>
+  <label>عايز</label><select id="lfMode"><option value="sell">بيع</option><option value="swap">تبديل</option><option value="both">بيع أو تبديل</option></select>
+  <input id="lfPrice" type="number" inputmode="numeric" placeholder="السعر المطلوب (جنيه)">
+  <input id="lfWant" placeholder="لو تبديل: عايز عربية ايه؟">
+  <input id="lfCity" placeholder="المدينة">
+  <input id="lfNote" placeholder="كلمة عن العربية (اختياري)">
+  <div id="lfProof" class="note"></div>
+  <button id="lfSave">حفظ الإعلان</button></div></section>
+<section id="t-exp" class="tab"><button class="sec back">⬅ رجوع</button>
+ <div class="card"><h2>مصاريف العربية</h2>
+  <div class="row"><button class="sec" id="expPrev">▶</button><b id="expMonthLbl" style="text-align:center;align-self:center"></b><button class="sec" id="expNext">◀</button></div>
+  <div id="expTotals"></div><div class="chart" id="expChart"></div><small>آخر 6 شهور (إجمالي). البنزين والصيانة اللي بتسجلها بتتحسب لوحدها.</small></div>
+ <div class="card"><h2>سجّل مصروف</h2>
+  <select id="expCat"><option value="fuel">بنزين</option><option value="maint">صيانة</option><option value="fine">غرامات</option><option value="wash">غسيل</option><option value="other">حاجات تانية</option></select>
+  <div class="row"><input id="expAmt" type="number" inputmode="decimal" placeholder="المبلغ (جنيه)"><input id="expDate" type="date"></div>
+  <input id="expNote" placeholder="ملاحظة (اختياري)"><button id="expAdd">إضافة</button></div>
+ <div class="card"><h2>مصاريف الشهر</h2><div id="expList"></div></div></section>
+<section id="t-trip" class="tab"><button class="sec back">⬅ رجوع</button>
+ <div class="card"><h2>أسعار البنزين في مصر</h2><div id="fuelPrices"></div>
+  <div class="alert info">آخر تحديث: <b>1 ديسمبر 2026</b>. الأسعار دي سعر لجنة التسعير التلقائي للمنتجات البترولية (قرار 15 أكتوبر 2026 بتثبيت الأسعار) زي ما نشرتها الصحف يوم 1 ديسمبر.<br><small>المصادر: <a href="https://www.elbalad.news/7201433" target="_blank" rel="noopener">صدى البلد</a> · <a href="https://www.almasryalyoum.com/news/details/4424204" target="_blank" rel="noopener">المصري اليوم</a> · <a href="https://archives.mees.com/issues/2185/articles/66226" target="_blank" rel="noopener">MEES</a> (الأسعار ثابتة لحد آخر 2026). الأرقام مكتوبة جوه التطبيق مش بتتحدث لوحدها، فلو اتغيرت الأسعار هتتعدل في نسخة جديدة.</small></div></div>
+ <div class="card"><h2>حساب تكلفة رحلة</h2>
+  <input id="tripKm" type="number" inputmode="decimal" placeholder="المسافة (كم)">
+  <select id="tripFuel"></select>
+  <label><input id="tripRT" type="checkbox" style="width:auto;margin:0 6px"> رايح جاي</label>
+  <button id="tripGo">احسب</button><div id="tripRes"></div></div></section>
+<section id="t-sos" class="tab"><button class="sec back">⬅ رجوع</button>
+ <div class="card"><h2>أرقام الطوارئ 🚨</h2><div id="sosList"></div></div>
+ <div class="card"><h2>أرقامك انت (ونش، ميكانيكي)</h2>
+  <div class="alert info">مفيش رقم ونش قومي موثق لقيته. سجّل رقم الونش والميكانيكي اللي بتثق فيه.</div>
+  <div id="myContacts"></div><input id="ctName" placeholder="الاسم (ونش مثلاً)"><input id="ctNum" type="tel" placeholder="الرقم"><button class="sec" id="ctAdd">إضافة</button></div></section>
+<section id="t-rem" class="tab"><button class="sec back">⬅ رجوع</button>
+ <div class="card"><h2>تذكيرات ⏰</h2><div id="remStatus"></div>
+  <button id="remAsk">فعّل الإشعارات</button>
+  <label>فكّرني قبل بـ (يوم)</label><input id="remDays" type="number" inputmode="numeric" value="30">
+  <button class="sec" id="remIcs">نزّل ملف تذكيرات للتقويم (.ics)</button>
+  <div class="alert warn">بصراحة: تطبيق الويب مبيقدرش يبعتلك إشعار والتطبيق مقفول لوحده (ده محتاج سيرفر). اللي شغال: تنبيهات جوه التطبيق على الشاشة الرئيسية، وإشعار لما تفتحه لو فيه حاجة قربت، وملف التقويم بيخلي تقويم موبايلك هو اللي يفكرك حتى والتطبيق مقفول (تنبيه قبل الميعاد بالأيام اللي حددتها وقبلها بـ7 أيام). التذكير بالكيلومترات مش بيدخل التقويم، لأن التقويم بيفهم التواريخ بس.</div></div></section>
+<section id="t-src" class="tab"><button class="sec back">⬅ رجوع</button>
+ <div class="card"><h2>المصادر والتحقق ✅</h2>
+  <div class="alert info"><b>مؤكد</b> = لقيت رقم من مصدر مكتوب تحت. <b>تقريبي</b> = لسه مش متأكد. استهلاك المصنع بيتقاس في معمل، والشارع أعلى، فبحسب "الطبيعي" = رقم المصنع × 1.25 (التقدير ده من عندي، مش من مصدر).</div>
+  <div id="srcList"></div>
+  <div class="alert warn">فواصل قطع الغيار الباقية (فلتر الهوا، البوجيهات، الفرامل، البطارية...) أرقام عامة مش مؤكدة لكل موديل. راجع كتيب عربيتك أو التوكيل.</div></div></section>
+<section id="t-backup" class="tab"><button class="sec back">⬅ رجوع</button>
+ <div class="card"><h2>نسخة احتياطية لبيانات عربيتك</h2><button class="sec" id="exp">حفظ بيانات العربية كملف</button><input type="file" id="imp" accept=".json"><small>بيانات عربيتك (الصيانة، البنزين، الأوراق) محفوظة على موبايلك بس. خد نسخة احتياطية من وقت للتاني، وارجعها من نفس الصفحة.</small></div></section>
+<section id="t-sell" class="tab"><button class="sec back">⬅ رجوع</button>
+ <div class="card"><h2>ورقة بيع عربيتك</h2><div id="sellSheet"></div></div>
+ <div class="card"><h2>سعر السوق</h2>
+  <p class="note">مفيش تطبيق ينفع يخمن رقم من دماغه. شوف الأسعار الفعلية من المواقع دي وسجّل اللي لقيته، وأنا أجمّعلك ورقة تثبت حالة عربيتك.</p>
+  <a class="lnk" target="_blank" rel="noopener" href="https://eg.hatla2ee.com/en/car/used-prices">أسعار المستعمل على هتلاقي</a>
+  <a class="lnk" target="_blank" rel="noopener" href="https://www.contactcars.com/en/car/used-prices">أسعار المستعمل على كونتاكت كارز</a>
+  <input id="mktLow" type="number" inputmode="numeric" placeholder="أقل سعر لقيته (جنيه)">
+  <input id="mktHigh" type="number" inputmode="numeric" placeholder="أعلى سعر لقيته (جنيه)">
+  <input id="askPrice" type="number" inputmode="numeric" placeholder="سعرك المطلوب (جنيه)">
+  <button id="saveSell">حفظ</button><div id="sellRes"></div></div></section>
+<section id="t-dev" class="tab"><button class="sec back">⬅ رجوع</button><div class="cards-section"><div class="card-container"><div class="card dev-card">
+ <div class="card-img"><img src="images/nour.jpg" alt="Eng Nour eldein Hussein"></div>
+ <div class="card-content"><a href="https://www.facebook.com/share/1Cvwbzk8pA/" class="card-link" dir="ltr"><span class="eng">Engineer</span><span class="sep"></span><span>Nour eldein Hussein</span></a></div>
+</div></div></div></section>
+</main>
+<nav><button data-t="home" class="on">🏠 الرئيسية</button><button data-t="car">🚗 عربيتي</button><button data-t="maint">🔧 الصيانة</button><button data-t="fuel">⛽ البنزين</button><button data-t="ai">🔧 الاسطى</button></nav>
+<script src="country.js?v=23"></script><script src="app.js?v=23"></script><script src="v11.js?v=23"></script><script src="backend-config.js?v=23"></script><script src="faults12.js?v=23"></script><script src="v12.js?v=23"></script><script src="v13dict.js?v=23"></script><script src="v13.js?v=23"></script><script src="v14.js?v=23"></script><script src="v15.js?v=23"></script><script src="v16.js?v=23"></script><script src="v17.js?v=23"></script><script src="v18.js?v=23"></script><script src="v19.js?v=23"></script><script src="v20.js?v=23"></script><script src="v21.js?v=23"></script></body></html>
